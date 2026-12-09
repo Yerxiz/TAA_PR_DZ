@@ -1,0 +1,5 @@
+; Конфигурация датчиков температуры
+SENSORIDS = ( 1.0, 2.0, 3.0 )
+THRESHOLD = [ 100.0 - 20.0 ]
+CALIBRATION = [ mod( 50.0, 7.0 ) ]
+DOUBLETHRESHOLD = [ THRESHOLD * 2.0 ]
