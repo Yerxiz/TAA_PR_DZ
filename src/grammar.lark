@@ -1,0 +1,33 @@
+start: statement+
+?statement: assignment | calculation
+
+assignment: NAME "=" value
+calculation: "[" expr "]"
+
+?value: NUMBER -> number
+      | NAME -> name_ref
+      | array
+      | "[" expr "]" -> calc_value
+
+array: "(" [value ("," value)*] ")"
+
+?expr: term
+     | expr "+" term -> add
+     | expr "-" term -> sub
+
+?term: factor
+     | term "*" factor -> mul
+
+?factor: NUMBER -> number
+       | NAME -> name_ref
+       | mod_func
+
+mod_func: "mod" "(" expr "," expr ")"
+
+NUMBER: /[+-]?\d+\.\d+/
+NAME: /[A-Z]+/
+
+%import common.WS
+%ignore WS
+%ignore /;[^\n]*/
+%ignore /%\{.*?%\}/s
