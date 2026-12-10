@@ -29,35 +29,29 @@
 pip install -r requirements.txt
 ```
 
-**Запуск тестов (pytest):**
-
-```bash
-python -m pytest tests/
-```
-
 **Запуск программы:**
 
 В Windows для удобства предусмотрен скрипт run.bat.
 
 ```bash
-run.bat -o output.xml < examples/example1.txt
+run.bat -o output.xml < tests/example1.txt
 ```
 
 Или напрямую через Python (из корневой папки проекта):
 
 ```bash
-python -m src.main -o output.xml < examples/example1.txt
+python -m src.main -o output.xml < tests/example1.txt
 ```
 
 Для запуска из PowerShell:
 
 ```bash
-сmd /c ".\run.bat -o output1.xml < examples/example1.txt"
+сmd /c ".\run.bat -o output1.xml < tests/example1.txt"
 ```
 
 ## 4. Примеры использования
 
-Пример входного файла (examples/example1.txt):
+Пример входного файла (tests/example1.txt):
 
 ```
 ; Учебная система: количество курсов и студентов
@@ -70,7 +64,7 @@ VALUE = [ mod( 10.0, 3.0 ) ]
 Команда запуска:
 
 ```bash
-python -m src.main -o result.xml < examples/example1.txt
+python -m src.main -o result.xml < tests/example1.txt
 ```
 
 Результат в файле result.xml:
